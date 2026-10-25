@@ -7,6 +7,8 @@ from mods.util import is_unit_upgrade, affects_units
 
 NAME = 'x3'
 NAME_2 = 'x9'
+COUNT = 2    # extra copies per tech, i.e. 3 instances in total
+COUNT_2 = 8  # extra copies per tech, i.e. 9 instances in total
 
 
 def has_unit_upgrade_command(data: DatFile, tech_id: int) -> bool:
@@ -15,14 +17,20 @@ def has_unit_upgrade_command(data: DatFile, tech_id: int) -> bool:
             return True
     return False
 
-def duplicate_techs(data: DatFile, count: int):
-    techs_to_duplicate = []
-    for i in range(len(data.techs)):
-        if data.techs[i].repeatable:
-            if not has_unit_upgrade_command(data, i):
-                techs_to_duplicate.append(i)
 
-    for i in techs_to_duplicate:
+def techs_to_duplicate(data: DatFile) -> list[int]:
+    """IDs of the techs that get duplicated: repeatable techs that don't upgrade units.
+
+    Must be called on the data *before* any copies were appended; the copies of the n-th returned
+    tech get the IDs len(techs) + n * count ... len(techs) + (n + 1) * count - 1. ai-patch.py
+    relies on this to teach AI scripts about the copies.
+    """
+    return [i for i in range(len(data.techs))
+            if data.techs[i].repeatable and not has_unit_upgrade_command(data, i)]
+
+
+def duplicate_techs(data: DatFile, count: int):
+    for i in techs_to_duplicate(data):
         tech = data.techs[i]
         for _ in range(count):
             data.techs.append(tech)
@@ -30,8 +38,8 @@ def duplicate_techs(data: DatFile, count: int):
 
 
 def mod(data: DatFile):
-    duplicate_techs(data, count=2)
+    duplicate_techs(data, count=COUNT)
 
 
 def mod_2(data: DatFile):
-    duplicate_techs(data, count=8)
+    duplicate_techs(data, count=COUNT_2)
