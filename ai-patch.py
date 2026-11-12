@@ -41,7 +41,7 @@ def build_table(args, data: DatFile, count: int) -> tuple[int, dict[int, list[in
         return n, table
 
     def eligible(i: int) -> bool:
-        return bool(data.techs[i].repeatable) and not duplicate_techs.has_unit_upgrade_command(data, i)
+        return duplicate_techs.is_duplicable(data, i)
 
     n, table = tech_table.infer_tail(data.techs, count, eligible)
     selected = [i for i in range(n) if eligible(i)]

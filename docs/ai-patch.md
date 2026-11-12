@@ -1,6 +1,6 @@
 # ai-patch: let AI players use the x3 / x9 tech mods
 
-The `x3` and `x9` mods (`mods/duplicate_techs.py`) give every repeatable tech 2 or 8 extra copies, so
+The `x3` and `x9` mods (`mods/duplicate_techs.py`) give the techs that stack 2 or 8 extra copies, so
 a tech can be researched 3 or 9 times. Human players can research the copies. AI players can't: an
 AI script refers to techs by their original ID (`ri-forging`), so it researches each tech once and
 never touches the copies, which have brand-new IDs at the end of the tech list.
@@ -196,8 +196,8 @@ line-ending preservation and the structure of the generated rules.
 * **Licences.** AI scripts have their own authors and licences. This tool only writes a modified copy
   for your own use; get the author's permission before redistributing patched copies.
 
-Known issue: walls delete as they are built: upgrade fortified walls once then they are buildable.
+## Resource-boosting mods
 
-Works well with resource increasing mods. Modify resource values in genie editor >  patch modified .dat with automods > patch ai. 
-
--SH
+The tool only needs the dat the tech mod was built from, so it works with mods that change resource
+values: make the changes in the dat (for example with Genie Editor), build the tech mod from that dat
+with `auto-mod.py`, and then run `ai-patch.py` on the result.
